@@ -69,71 +69,33 @@
           acceleration-exponent = <0>;
       };
 
-      // The Shift tap stops GUI press-and-release around a jump from opening the host's GUI menu.
       // The movement is held for 30 ms: long enough for exactly one report.
       jump_left: jump_left {
           compatible = "zmk,behavior-macro";
           #binding-cells = <0>;
           tap-ms = <30>;
-          wait-ms = <1>;
-          bindings = <&kp RSHFT>, <&mjump MOVE_X(-JUMP_SPEED)>;
+          bindings = <&mjump MOVE_X(-JUMP_SPEED)>;
       };
 
       jump_down: jump_down {
           compatible = "zmk,behavior-macro";
           #binding-cells = <0>;
           tap-ms = <30>;
-          wait-ms = <1>;
-          bindings = <&kp RSHFT>, <&mjump MOVE_Y(JUMP_SPEED)>;
+          bindings = <&mjump MOVE_Y(JUMP_SPEED)>;
       };
 
       jump_up: jump_up {
           compatible = "zmk,behavior-macro";
           #binding-cells = <0>;
           tap-ms = <30>;
-          wait-ms = <1>;
-          bindings = <&kp RSHFT>, <&mjump MOVE_Y(-JUMP_SPEED)>;
+          bindings = <&mjump MOVE_Y(-JUMP_SPEED)>;
       };
 
       jump_right: jump_right {
           compatible = "zmk,behavior-macro";
           #binding-cells = <0>;
           tap-ms = <30>;
-          wait-ms = <1>;
-          bindings = <&kp RSHFT>, <&mjump MOVE_X(JUMP_SPEED)>;
-      };
-
-      // Pointer movement; with GUI held, a one-step jump.
-      nudge_left: nudge_left {
-          compatible = "zmk,behavior-mod-morph";
-          #binding-cells = <0>;
-          bindings = <&mmv MOVE_LEFT>, <&jump_left>;
-          mods = <(MOD_LGUI|MOD_RGUI)>;
-          keep-mods = <(MOD_LGUI|MOD_RGUI)>;
-      };
-
-      nudge_down: nudge_down {
-          compatible = "zmk,behavior-mod-morph";
-          #binding-cells = <0>;
-          bindings = <&mmv MOVE_DOWN>, <&jump_down>;
-          mods = <(MOD_LGUI|MOD_RGUI)>;
-          keep-mods = <(MOD_LGUI|MOD_RGUI)>;
-      };
-
-      nudge_up: nudge_up {
-          compatible = "zmk,behavior-mod-morph";
-          #binding-cells = <0>;
-          bindings = <&mmv MOVE_UP>, <&jump_up>;
-          mods = <(MOD_LGUI|MOD_RGUI)>;
-          keep-mods = <(MOD_LGUI|MOD_RGUI)>;
-      };
-
-      nudge_right: nudge_right {
-          compatible = "zmk,behavior-mod-morph";
-          #binding-cells = <0>;
-          bindings = <&mmv MOVE_RIGHT>, <&jump_right>;
-          mods = <(MOD_LGUI|MOD_RGUI)>;
-          keep-mods = <(MOD_LGUI|MOD_RGUI)>;
+          bindings = <&mjump MOVE_X(JUMP_SPEED)>;
       };
 
       td_lshift: td_lshift {
@@ -189,9 +151,9 @@
       bindings = <
         &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &kp F6 &tog 1                                           &mo 3 &kp F7 &kp F8 &kp F9 &kp F10 &kp F11 &kp F12
         &trans &kp LC(LA(LG(N1))) &kp LC(LA(LG(N2))) &kp LC(LA(LG(N5))) &trans &trans  &none                                           &none &trans &mkp LCLK  &mkp MCLK  &mkp RCLK   &trans  &trans
-        &trans &kp LGUI  &kp LSHFT  &mkp LCLK  &kp LCTRL  &mo 4   &none        &trans &trans &trans &trans        &none &nudge_left      &nudge_down      &nudge_up      &nudge_right        &trans  &trans
+        &trans &mo 7     &kp LSHFT  &mkp LCLK  &kp LCTRL  &mo 4   &none        &trans &trans &mo 7  &trans        &none &mmv MOVE_LEFT      &mmv MOVE_DOWN      &mmv MOVE_UP      &mmv MOVE_RIGHT        &trans  &trans
         &trans &kp LC(LA(LG(N3))) &kp LC(LA(LG(N4))) &trans &mo 5  &trans                      &trans &trans                     &trans &trans &trans &trans  &trans  &trans
-        &trans &trans &trans &mmv MOVE_LEFT  &mmv MOVE_RIGHT                &mo 6   &trans &trans &trans &trans &trans              &mmv MOVE_DOWN  &mmv MOVE_UP  &trans  &trans  &trans
+        &trans &trans &trans &mmv MOVE_LEFT  &mmv MOVE_RIGHT                &mo 6   &mo 7  &trans &trans &trans &trans              &mmv MOVE_DOWN  &mmv MOVE_UP  &trans  &trans  &trans
       >;
     };
     mod {
@@ -232,6 +194,17 @@
         &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &msc SCRL_LEFT   &msc SCRL_DOWN   &msc SCRL_UP     &msc SCRL_RIGHT  &trans           &trans
         &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans
         &trans           &trans           &trans           &msc SCRL_LEFT   &msc SCRL_RIGHT  &trans           &trans           &trans           &trans           &trans           &trans           &msc SCRL_DOWN   &msc SCRL_UP     &trans           &trans           &trans
+      >;
+    };
+
+    jump {
+      display-name = "Jump";
+      bindings = <
+        &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans
+        &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans
+        &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &jump_left       &jump_down       &jump_up         &jump_right      &trans           &trans
+        &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans
+        &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans
       >;
     };
 
