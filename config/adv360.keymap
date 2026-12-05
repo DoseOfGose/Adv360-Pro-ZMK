@@ -50,10 +50,10 @@
       display-name = "Fn";
       bindings = <
         &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &kp F6 &tog 1                                           &mo 3 &kp F7 &kp F8 &kp F9 &kp F10 &kp F11 &kp F12
-        &trans &trans &trans &trans &trans &trans  &none                                           &none &trans &trans &trans &trans  &trans  &trans
-        &trans &trans &trans &trans &trans &trans  &none        &trans &trans &trans &trans        &none &trans &trans &trans &trans  &trans  &trans
+        &trans &trans &trans &trans &trans &trans  &none                                           &none &trans &mkp LCLK  &mkp MCLK  &mkp RCLK   &trans  &trans
+        &trans &kp LGUI  &kp LSHFT  &mkp LCLK  &kp LCTRL  &trans  &none        &trans &trans &trans &trans        &none &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT   &trans  &trans
         &trans &trans &trans &trans &trans &trans                      &trans &trans                     &trans &trans &trans &trans  &trans  &trans
-        &trans &trans &trans &trans &trans               &trans &trans &trans &trans &trans &trans              &trans &trans &trans  &trans  &trans
+        &trans &trans &trans &mmv MOVE_LEFT  &mmv MOVE_RIGHT                &mo 4  &trans &trans &trans &trans &trans              &mmv MOVE_DOWN  &mmv MOVE_UP  &trans  &trans  &trans
       >;
     };
     mod {
@@ -66,9 +66,15 @@
         &none &none        &none        &none        &none                                       &none &none &none &none      &bl BL_TOG &rgb_ug RGB_TOG                                     &bl BL_INC   &bl BL_DEC   &none &none &none
       >;
     };
-    extra1 { 
-      display-name = "Red";    
-      status = "reserved";
+    scroll {
+      display-name = "Scroll";
+      bindings = <
+        &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans
+        &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans
+        &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &msc SCRL_LEFT   &msc SCRL_DOWN   &msc SCRL_UP     &msc SCRL_RIGHT  &trans           &trans
+        &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans           &trans
+        &trans           &trans           &trans           &msc SCRL_LEFT   &msc SCRL_RIGHT  &trans           &trans           &trans           &trans           &trans           &trans           &msc SCRL_DOWN   &msc SCRL_UP     &trans           &trans           &trans
+      >;
     };
 
     extra2 { 
