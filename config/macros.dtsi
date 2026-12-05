@@ -230,6 +230,6 @@
     #binding-cells = <0>;
     wait-ms = <150>;
     tap-ms = <40>;
-    bindings = <&kp LC(LA(LG(M)))>, <&kp LG(LS(N0))>, <&out OUT_TOG>;
+    bindings = <&kp LG(LS(N0))>, <&out OUT_TOG>;
     display-name = "Monitor Swap";
   };
