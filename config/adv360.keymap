@@ -8,6 +8,18 @@
 #include <dt-bindings/zmk/backlight.h>
 #include <dt-bindings/zmk/pointing.h>
 
+// One-step pointer jump, size in mouse counts. The host's pointer speed setting scales it.
+#define JUMP_COUNTS 55
+// mjump reports every 20 ms, so this speed puts JUMP_COUNTS into a single report.
+#define JUMP_SPEED (JUMP_COUNTS * 50)
+
+/ {
+    mjump_input_listener {
+        compatible = "zmk,input-listener";
+        device = <&mjump>;
+    };
+};
+
 // The stock scalers only cover pointer X/Y, so define one for the scroll wheel.
 / {
     zip_wheel_scaler: zip_wheel_scaler {
@@ -47,32 +59,74 @@
       #include "macros.dtsi"
       #include "version.dtsi"
 
-      // Pointer movement; with GUI held, a one-step jump handled by the computer.
+      mjump: mjump {
+          compatible = "zmk,behavior-input-two-axis";
+          #binding-cells = <1>;
+          x-input-code = <INPUT_REL_X>;
+          y-input-code = <INPUT_REL_Y>;
+          trigger-period-ms = <20>;
+          time-to-max-speed-ms = <0>;
+          acceleration-exponent = <0>;
+      };
+
+      // Held for 30 ms: long enough for exactly one report.
+      jump_left: jump_left {
+          compatible = "zmk,behavior-macro";
+          #binding-cells = <0>;
+          tap-ms = <30>;
+          bindings = <&mjump MOVE_X(-JUMP_SPEED)>;
+      };
+
+      // Held for 30 ms: long enough for exactly one report.
+      jump_down: jump_down {
+          compatible = "zmk,behavior-macro";
+          #binding-cells = <0>;
+          tap-ms = <30>;
+          bindings = <&mjump MOVE_Y(JUMP_SPEED)>;
+      };
+
+      // Held for 30 ms: long enough for exactly one report.
+      jump_up: jump_up {
+          compatible = "zmk,behavior-macro";
+          #binding-cells = <0>;
+          tap-ms = <30>;
+          bindings = <&mjump MOVE_Y(-JUMP_SPEED)>;
+      };
+
+      // Held for 30 ms: long enough for exactly one report.
+      jump_right: jump_right {
+          compatible = "zmk,behavior-macro";
+          #binding-cells = <0>;
+          tap-ms = <30>;
+          bindings = <&mjump MOVE_X(JUMP_SPEED)>;
+      };
+
+      // Pointer movement; with GUI held, a one-step jump.
       nudge_left: nudge_left {
           compatible = "zmk,behavior-mod-morph";
           #binding-cells = <0>;
-          bindings = <&mmv MOVE_LEFT>, <&kp LC(LA(LG(H)))>;
+          bindings = <&mmv MOVE_LEFT>, <&jump_left>;
           mods = <(MOD_LGUI|MOD_RGUI)>;
       };
 
       nudge_down: nudge_down {
           compatible = "zmk,behavior-mod-morph";
           #binding-cells = <0>;
-          bindings = <&mmv MOVE_DOWN>, <&kp LC(LA(LG(J)))>;
+          bindings = <&mmv MOVE_DOWN>, <&jump_down>;
           mods = <(MOD_LGUI|MOD_RGUI)>;
       };
 
       nudge_up: nudge_up {
           compatible = "zmk,behavior-mod-morph";
           #binding-cells = <0>;
-          bindings = <&mmv MOVE_UP>, <&kp LC(LA(LG(K)))>;
+          bindings = <&mmv MOVE_UP>, <&jump_up>;
           mods = <(MOD_LGUI|MOD_RGUI)>;
       };
 
       nudge_right: nudge_right {
           compatible = "zmk,behavior-mod-morph";
           #binding-cells = <0>;
-          bindings = <&mmv MOVE_RIGHT>, <&kp LC(LA(LG(L)))>;
+          bindings = <&mmv MOVE_RIGHT>, <&jump_right>;
           mods = <(MOD_LGUI|MOD_RGUI)>;
       };
 
