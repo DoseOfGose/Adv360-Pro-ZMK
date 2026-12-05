@@ -26,7 +26,7 @@
     ], [
       "&kp F1    ", "&kp F2    ", "&kp F3   ", "&kp F4   ", "&kp F5     ", "&kp F6 ", "&tog 1                                                                       ", "&mo 3  ", "&kp F7 ", "&kp F8 ", "&kp F9    ", "&kp F10  ", "&kp F11  ", "&kp F12",
       "&trans    ", "&kp LC(LA(LG(N1)))", "&kp LC(LA(LG(N2)))", "&kp LC(LA(LG(N5)))", "&trans     ", "&trans ", "&none                                                                        ", "&none  ", "&trans ", "&mkp LCLK", "&mkp MCLK", "&mkp RCLK", "&trans   ", "&trans ",
-      "&trans    ", "&mo 7", "&kp LSHFT", "&mkp LCLK", "&kp LCTRL", "&mo 4", "&none          ", "&trans    ", "&trans   ", "&mo 7", "&trans           ", "&none  ", "&mmv MOVE_LEFT", "&mmv MOVE_DOWN", "&mmv MOVE_UP", "&mmv MOVE_RIGHT", "&trans   ", "&trans ",
+      "&trans    ", "&kp LGUI", "&kp LSHFT", "&mkp LCLK", "&kp LCTRL", "&mo 4", "&none          ", "&trans    ", "&trans   ", "&trans", "&trans           ", "&none  ", "&mmv MOVE_LEFT", "&mmv MOVE_DOWN", "&mmv MOVE_UP", "&mmv MOVE_RIGHT", "&trans   ", "&trans ",
       "&trans    ", "&kp LC(LA(LG(N3)))", "&kp LC(LA(LG(N4)))", "&trans   ", "&mo 5", "&trans       ",                            "&trans   ", "&trans    ",                                 "&trans ", "&trans ", "&trans    ", "&trans   ", "&trans   ", "&trans ",
       "&trans    ", "&trans    ", "&trans   ", "&mmv MOVE_LEFT", "&mmv MOVE_RIGHT", "&mo 6", "&mo 7", "&trans   ", "&trans    ", "&trans    ", "&trans                   ", "&mmv MOVE_DOWN", "&mmv MOVE_UP", "&trans   ", "&trans   ", "&trans"
     ], [
