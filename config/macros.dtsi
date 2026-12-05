@@ -222,3 +222,14 @@
     bindings = <&mkp MB1 &mkp MB1>;
     display-name = "Double Click";
   };
+
+  // Mod+S: push the shared monitor to the other computer, then toggle USB/Bluetooth.
+  // Both shortcuts are always sent; only the host that owns one reacts to it.
+  monitor_swap: monitor_swap {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    wait-ms = <150>;
+    tap-ms = <40>;
+    bindings = <&kp LC(LA(LG(M)))>, <&kp LG(LS(N0))>, <&out OUT_TOG>;
+    display-name = "Monitor Swap";
+  };
