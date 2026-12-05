@@ -9,7 +9,7 @@
 #include <dt-bindings/zmk/pointing.h>
 
 // One-step pointer jump, size in mouse counts. The host's pointer speed setting scales it.
-#define JUMP_COUNTS 55
+#define JUMP_COUNTS 47
 // mjump reports every 20 ms, so this speed puts JUMP_COUNTS into a single report.
 #define JUMP_SPEED (JUMP_COUNTS * 50)
 
