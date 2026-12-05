@@ -69,36 +69,38 @@
           acceleration-exponent = <0>;
       };
 
-      // Held for 30 ms: long enough for exactly one report.
+      // The Shift tap stops GUI press-and-release around a jump from opening the host's GUI menu.
+      // The movement is held for 30 ms: long enough for exactly one report.
       jump_left: jump_left {
           compatible = "zmk,behavior-macro";
           #binding-cells = <0>;
           tap-ms = <30>;
-          bindings = <&mjump MOVE_X(-JUMP_SPEED)>;
+          wait-ms = <1>;
+          bindings = <&kp RSHFT>, <&mjump MOVE_X(-JUMP_SPEED)>;
       };
 
-      // Held for 30 ms: long enough for exactly one report.
       jump_down: jump_down {
           compatible = "zmk,behavior-macro";
           #binding-cells = <0>;
           tap-ms = <30>;
-          bindings = <&mjump MOVE_Y(JUMP_SPEED)>;
+          wait-ms = <1>;
+          bindings = <&kp RSHFT>, <&mjump MOVE_Y(JUMP_SPEED)>;
       };
 
-      // Held for 30 ms: long enough for exactly one report.
       jump_up: jump_up {
           compatible = "zmk,behavior-macro";
           #binding-cells = <0>;
           tap-ms = <30>;
-          bindings = <&mjump MOVE_Y(-JUMP_SPEED)>;
+          wait-ms = <1>;
+          bindings = <&kp RSHFT>, <&mjump MOVE_Y(-JUMP_SPEED)>;
       };
 
-      // Held for 30 ms: long enough for exactly one report.
       jump_right: jump_right {
           compatible = "zmk,behavior-macro";
           #binding-cells = <0>;
           tap-ms = <30>;
-          bindings = <&mjump MOVE_X(JUMP_SPEED)>;
+          wait-ms = <1>;
+          bindings = <&kp RSHFT>, <&mjump MOVE_X(JUMP_SPEED)>;
       };
 
       // Pointer movement; with GUI held, a one-step jump.
@@ -107,6 +109,7 @@
           #binding-cells = <0>;
           bindings = <&mmv MOVE_LEFT>, <&jump_left>;
           mods = <(MOD_LGUI|MOD_RGUI)>;
+          keep-mods = <(MOD_LGUI|MOD_RGUI)>;
       };
 
       nudge_down: nudge_down {
@@ -114,6 +117,7 @@
           #binding-cells = <0>;
           bindings = <&mmv MOVE_DOWN>, <&jump_down>;
           mods = <(MOD_LGUI|MOD_RGUI)>;
+          keep-mods = <(MOD_LGUI|MOD_RGUI)>;
       };
 
       nudge_up: nudge_up {
@@ -121,6 +125,7 @@
           #binding-cells = <0>;
           bindings = <&mmv MOVE_UP>, <&jump_up>;
           mods = <(MOD_LGUI|MOD_RGUI)>;
+          keep-mods = <(MOD_LGUI|MOD_RGUI)>;
       };
 
       nudge_right: nudge_right {
@@ -128,6 +133,7 @@
           #binding-cells = <0>;
           bindings = <&mmv MOVE_RIGHT>, <&jump_right>;
           mods = <(MOD_LGUI|MOD_RGUI)>;
+          keep-mods = <(MOD_LGUI|MOD_RGUI)>;
       };
 
       td_lshift: td_lshift {
