@@ -17,6 +17,15 @@
     mjump_input_listener {
         compatible = "zmk,input-listener";
         device = <&mjump>;
+        // Same G / V factors as smooth movement and scrolling.
+        fast_jump {
+            layers = <4>;
+            input-processors = <&zip_xy_scaler 12 5>; // 2.4x
+        };
+        slow_jump {
+            layers = <5>;
+            input-processors = <&zip_xy_scaler 1 3>;
+        };
     };
 };
 
