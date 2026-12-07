@@ -156,3 +156,7 @@ Further support resources can be found on Kinesis.com:
 In the event of a hardware issue it may be necessary to open a support ticket directly with Kinesis as opposed to a GitHub issue in this repository.
 * https://kinesis-ergo.com/support/kb360pro/#ticket
 
+
+## Personal customizations
+
+This fork carries personal keymap changes: Fn-layer mouse keys with fast and slow speed layers, quadrant pointer jumps, Caps Word on double-tapped Shift, and a USB/Bluetooth output toggle. See `config/adv360.keymap`.
