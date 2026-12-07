@@ -72,14 +72,16 @@
 };
 
 // Scale pointer movement while a speed layer is held, including movement already in progress.
+// The host mouse was slowed down to match a Mac, so the keyboard pointer is scaled up 1.3x to feel the same.
 &mmv_input_listener {
+    input-processors = <&zip_xy_scaler 13 10>;
     fast_pointer {
         layers = <4>;
-        input-processors = <&zip_xy_scaler 12 5>; // 2.4x
+        input-processors = <&zip_xy_scaler 78 25>; // 2.4x * 1.3
     };
     slow_pointer {
         layers = <5>;
-        input-processors = <&zip_xy_scaler 1 3>;
+        input-processors = <&zip_xy_scaler 13 30>; // 1/3 * 1.3
     };
 };
 
